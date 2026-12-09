@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
     if Input.is_action_just_pressed("ui_accept") and is_on_floor():
         velocity.y = JUMP_VELOCITY
 
-    var input_vector := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+    var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
     var direction := (transform.basis * Vector3(input_vector.x, 0, input_vector.y)).normalized()
 
     if direction:
